@@ -13,7 +13,7 @@ import tempfile
 from pathlib import Path
 
 WORKFLOWS = ["ui-e2e.yaml", "ui-e2e-multi-tags.yaml"]
-LIMIT = 100  # most recent runs listed per workflow
+LIMIT = 50  # most recent runs listed per workflow
 
 
 def gh(*args, check=True):
@@ -27,7 +27,7 @@ def cell(text):
 
 
 def first_failure(jobs):
-    """"<job>: <failed step>" of the first failed job, or None."""
+    """"<job>: <failed step>" returns a short description of the first failed job, or None if they all passed."""
     return next((f"{j['name']}: " + next((s["name"] for s in j["steps"] if s["conclusion"] == "failure"), j["conclusion"])
                  for j in jobs if j["conclusion"] not in ("success", "skipped")), None)  # also timed_out, cancelled
 
