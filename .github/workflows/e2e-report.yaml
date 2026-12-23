@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       milestone:
-        description: Milestone of the e2e jobs to include, as shown in their name, e.g. `v2.13.2` or `v2.16.0-head`
+        description: Milestone of the e2e jobs to include, as shown in their name, e.g. `v2.13.2` or `2.16.0-head`
         required: true
         type: string
 

@@ -65,7 +65,7 @@ def result(entry):
 
 
 def main():
-    milestone = sys.argv[1]
+    milestone = "v" + sys.argv[1].removeprefix("v")  # milestones always start with "v", e.g. v2.15.6
     entries, in_progress = [], []
     for workflow in WORKFLOWS:
         for run in json.loads(gh("run", "list", "--workflow", workflow, "--limit", str(LIMIT),
